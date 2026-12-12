@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Alonso Collada | Currículum Técnico &amp; Especificaciones de Ingeniería</title>
+    <!-- Carga de tipografías técnicas limpias con fallback del sistema -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & VARIABLES TÉCNICAS (GRAFITO OSCURO + CIAN / ÁMBAR)
+           ========================================================================== */
+        :root {
+            --bg-base: #0f1115;
+            --bg-surface: #161920;
+            --bg-elevated: #1d222b;
+            --bg-panel: #12151b;
+            --border-subtle: #252b36;
+            --border-strong: #374151;
+            --text-primary: #f3f4f6;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --text-dim: #6b7280;
+            --accent-cyan: #22d3ee;
+            --accent-cyan-dim: rgba(34, 211, 238, 0.10);
+            --accent-cyan-border: rgba(34, 211, 238, 0.38);
+            --accent-amber: #fbbf24;
+            --accent-amber-dim: rgba(251, 191, 36, 0.10);
+            --accent-amber-border: rgba(251, 191, 36, 0.38);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+        }
+
+        /* ==========================================================================
+           RESET & BASE LAYOUT
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            font-size: 14px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 28px 28px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        /* ==========================================================================
+           TOPBAR & CONTROLS
+           ========================================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(15, 17, 21, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .topbar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            padding: 6px 9px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .brand-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.02em;
+            display: block;
+        }
+
+        .brand-sub {
+            color: var(--text-dim);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Selector de enfoque (I+D vs Mantenimiento) */
+        .focus-switcher {
+            display: inline-flex;
+            flex-wrap: wrap;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 2px;
+        }
+
+        .focus-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .focus-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .focus-btn.active {
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan-border);
+        }
+
+        .focus-btn.active-amber {
+            background: var(--accent-amber-dim);
+            color: var(--accent-amber);
+            border-color: var(--accent-amber-border);
+        }
+
+        .btn-print {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            cursor: pointer;
+            transition: border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .btn-print:hover {
+            border-color: var(--accent-cyan);
+            background: #252b37;
+        }
+
+        /* ==========================================================================
+           SECCIONES PRINCIPALES & NIVEL 1 (CV EJECUTIVO)
+           ========================================================================== */
+        main {
+            padding: 28px 0 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-cyan);
+            margin-bottom: 14px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+        }
+
+        .hero-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .hero-headline {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--accent-amber);
+            line-height: 1.5;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            padding-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-copy {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-decoration-color: var(--border-strong);
+            text-underline-offset: 3px;
+            padding: 0;
+        }
+
+        .contact-copy:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Nota Metodológica */
+        .methodology-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: var(--bg-panel);
+            border-left: 3px solid var(--accent-cyan);
+            border-top: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .methodology-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .methodology-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.58;
+        }
+
+        /* Grid Experiencia y Formación */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 860px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sub-heading {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .exp-item {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .exp-company {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 13.5px;
+        }
+
+        .exp-date {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-amber);
+            background: var(--bg-surface);
+            padding: 2px 7px;
+            border-radius: 3px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .exp-role {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+        }
+
+        .exp-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .exp-list li {
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .exp-list li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-weight: bold;
+        }
+
+        .edu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .edu-item {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+        }
+
+        .edu-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .edu-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           CONTROLES DE FILTRADO Y BLOQUES DE CAPACIDADES (3 NIVELES)
+           ========================================================================== */
+        .section-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            width: 260px;
+            max-width: 100%;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-secondary {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text-primary);
+        }
+
+        /* Bloques de Disciplina */
+        .disciplines-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .discipline-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .discipline-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        /* Resaltado dinámico según enfoque I+D vs Mantenimiento */
+        .discipline-card.highlight-id {
+            border-color: var(--accent-cyan-border);
+            box-shadow: inset 3px 0 0 var(--accent-cyan);
+        }
+
+        .discipline-card.highlight-maint {
+            border-color: var(--accent-amber-border);
+            box-shadow: inset 3px 0 0 var(--accent-amber);
+        }
+
+        /* NIVEL 1: Cabecera */
+        .level1-header {
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            user-select: none;
+        }
+
+        @media (max-width: 740px) {
+            .level1-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .level1-info {
+            flex: 1;
+        }
+
+        .disc-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .disc-num {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .disc-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .disc-summary {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            padding: 2px 8px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            border-radius: 3px;
+        }
+
+        .level1-toggle-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .toggle-meta {
+            text-align: right;
+        }
+
+        @media (max-width: 740px) {
+            .level1-toggle-area {
+                width: 100%;
+                justify-content: space-between;
+                padding-top: 10px;
+                border-top: 1px solid var(--border-subtle);
+            }
+            .toggle-meta {
+                text-align: left;
+            }
+        }
+
+        .toggle-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--accent-amber);
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .toggle-project {
+            font-size: 12px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .chevron-box {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            transition: transform 0.22s ease;
+        }
+
+        .discipline-card.open .chevron-box {
+            transform: rotate(180deg);
+            background: var(--accent-cyan-dim);
+            border-color: var(--accent-cyan-border);
+        }
+
+        /* NIVEL 2: Extensión de Proyecto / Banco de Pruebas */
+        .level2-drawer {
+            display: none;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-panel);
+            padding: 22px 20px;
+        }
+
+        .discipline-card.open .level2-drawer {
+            display: block;
+        }
+
+        .level2-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        .subcase-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .subcase-item {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 840px) {
+            .subcase-item {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .evidence-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Marco de Evidencia Fotográfica + Fallback SVG */
+        .evidence-frame {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .evidence-bar {
+            padding: 6px 10px;
+            background: #0b0d11;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .evidence-viewport {
+            aspect-ratio: 16 / 11;
+            background: #090b0f;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .evidence-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .evidence-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            text-align: center;
+            gap: 6px;
+        }
+
+        .fallback-path {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--accent-cyan);
+        }
+
+        .fallback-caption {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .evidence-caption-bar {
+            padding: 7px 10px;
+            background: #0c0e13;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Ficha estructurada de 4 campos */
+        .spec-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .subcase-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .spec-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            font-size: 12.5px;
+        }
+
+        @media (max-width: 580px) {
+            .spec-row {
+                grid-template-columns: 1fr;
+                gap: 3px;
+            }
+        }
+
+        .spec-key {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .spec-val {
+            color: var(--text-secondary);
+        }
+
+        .spec-val strong {
+            color: var(--text-primary);
+        }
+
+        /* Botón apertura Nivel 3 */
+        .level3-trigger-bar {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border-strong);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-dossier {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--accent-cyan-dim);
+            border: 1px solid var(--accent-cyan-border);
+            color: var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.18s ease;
+        }
+
+        .btn-dossier:hover {
+            background: rgba(34, 211, 238, 0.2);
+        }
+
+        /* ==========================================================================
+           NIVEL 3: DOSSIER TÉCNICO COMPLETO (PANEL EXPANDIBLE)
+           ========================================================================== */
+        .level3-dossier {
+            display: none;
+            margin-top: 18px;
+            padding: 20px;
+            background: #0b0d12;
+            border: 1px solid var(--accent-cyan-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .level3-dossier.active {
+            display: block;
+        }
+
+        .dossier-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .dossier-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--bg-base);
+            background: var(--accent-cyan);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .btn-close-dossier {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .btn-close-dossier:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-amber);
+        }
+
+        .diagram-box {
+            padding: 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            overflow-x: auto;
+        }
+
+        .diagram-caption {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--accent-amber);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Tablas Técnicas */
+        .tech-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+        }
+
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .tech-table th {
+            background: #101319;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            text-transform: uppercase;
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        .tech-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        .tech-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cell-key {
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            font-size: 11.5px;
+            white-space: nowrap;
+        }
+
+        .badge-ok {
+            display: inline-block;
+            padding: 1px 6px;
+            background: rgba(34, 211, 238, 0.14);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            border-radius: 3px;
+        }
+
+        .badge-warn {
+            display: inline-block;
+            padding: 1px 6px;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--accent-amber);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            border-radius: 3px;
+        }
+
+        /* ==========================================================================
+           MATRIZ RESUMEN & GUÍA DE ARCHIVOS IMG/
+           ========================================================================== */
+        .matrix-section {
+            margin-top: 6px;
+        }
+
+        .img-guide-box {
+            background: var(--bg-panel);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+        }
+
+        .img-guide-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .img-files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 6px 16px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .img-files-grid code {
+            color: var(--accent-cyan);
+        }
+
+        /* ==========================================================================
+           FOOTER & TOAST
+           ========================================================================== */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            display: none;
+            z-index: 60;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        /* ==========================================================================
+           MODO IMPRESIÓN / EXPORTACIÓN LIMPIA A PDF (NIVEL 1 CV A4 EJECUTIVO)
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 11mm 13mm;
+            }
+
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #111827 !important;
+                font-size: 8.8pt !important;
+                line-height: 1.35 !important;
+            }
+
+            .no-print,
+            .topbar,
+            .level2-drawer,
+            .level1-toggle-area,
+            .section-controls .filter-bar,
+            .section-desc,
+            .img-guide-box,
+            footer {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            main {
+                padding: 0 !important;
+                gap: 12px !important;
+            }
+
+            .card,
+            .exp-item,
+            .edu-item,
+            .discipline-card,
+            .methodology-box {
+                background: #ffffff !important;
+                border-color: #cbd5e1 !important;
+                color: #111827 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            .card {
+                padding: 13px !important;
+            }
+
+            .hero-name {
+                font-size: 17pt !important;
+                color: #000000 !important;
+            }
+
+            .hero-headline,
+            .exp-role,
+            .sub-heading,
+            .disc-num,
+            .cell-key,
+            .methodology-title,
+            .section-tag {
+                color: #0f172a !important;
+                font-weight: 700 !important;
+            }
+
+            .exp-company,
+            .edu-title,
+            .disc-name,
+            .section-title {
+                color: #000000 !important;
+            }
+
+            .exp-list li,
+            .disc-summary,
+            .methodology-text,
+            .contact-bar,
+            .contact-copy,
+            .edu-meta,
+            .tech-table td,
+            .tech-table th {
+                color: #1f2937 !important;
+            }
+
+            .tech-tag,
+            .exp-date {
+                background: #f1f5f9 !important;
+                border-color: #cbd5e1 !important;
+                color: #0f172a !important;
+            }
+
+            .cv-grid {
+                grid-template-columns: 1.35fr 1fr !important;
+                gap: 12px !important;
+                margin-top: 10px !important;
+            }
+
+            .level1-header {
+                padding: 9px 11px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================================
+         BARRA SUPERIOR DE CONTROL (ENFOQUE + EXPORTACIÓN PDF)
+         ========================================================================= -->
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <span class="brand-badge">DAC // SPEC</span>
+                <div>
+                    <span class="brand-title">DANIEL ALONSO COLLADA</span>
+                    <span class="brand-sub">Gijón, Asturias &bull; Hoja de Especificaciones Técnicas</span>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <!-- Selector de Enfoque -->
+                <div class="focus-switcher" role="group" aria-label="Selector de enfoque profesional">
+                    <button type="button" class="focus-btn active" id="focus-all" onclick="setFocusMode('all')">Vista General</button>
+                    <button type="button" class="focus-btn" id="focus-id" onclick="setFocusMode('id')">Enfoque I+D / Prototipado</button>
+                    <button type="button" class="focus-btn" id="focus-maint" onclick="setFocusMode('maint')">Enfoque Mantenimiento Industrial</button>
+                </div>
+
+                <!-- Exportación directa a PDF -->
+                <button type="button" class="btn-print" onclick="window.print()">
+                    <span>&#9113;</span>
+                    <span>Exportar CV (PDF)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================================
+             NIVEL 1: CABECERA CURRICULAR, NOTA METODOLÓGICA, EXPERIENCIA Y FORMACIÓN
+             ===================================================================== -->
+        <section class="card">
+            <div class="section-tag">
+                <span class="status-dot"></span>
+                <span>NIVEL 1 // CURRÍCULUM TÉCNICO ESTRUCTURADO</span>
+            </div>
+
+            <div class="hero-header">
+                <h1 class="hero-name">Daniel Alonso Collada</h1>
+                <p class="hero-headline">
+                    Técnico Especialista en Electrónica Industrial y Desarrollo de Productos Electrónicos &nbsp;|&nbsp; Sistemas Embebidos, Radiofrecuencia, Metrología 3D y Prototipado Electromecánico
+                </p>
+
+                <div class="contact-bar">
+                    <span class="contact-item">&#9672; c/ Espronceda 17 - Gijón, Asturias</span>
+                    <span class="contact-item">&#9742; +34 667 53 29 61</span>
+                    <span class="contact-item">&#9993; <button type="button" class="contact-copy" onclick="copyEmail('DanielAC1979@gmail.com')">DanielAC1979@gmail.com</button></span>
+                    <span class="contact-item">&#9670; Inglés: Conversación media y lectura de documentación técnica</span>
+                    <span class="contact-item">&#9670; Carnés: A y B</span>
+                </div>
+            </div>
+
+            <!-- Nota Metodológica Explícita -->
+            <div class="methodology-box">
+                <span class="methodology-title">Nota Metodológica // Criterio de Selección de Bancos de Pruebas</span>
+                <p class="methodology-text">
+                    Los desarrollos documentados en este portafolio corresponden a bancos de pruebas funcionales seleccionados deliberadamente para validar, mediante instrumentación y medida real, el dominio de herramientas de ingeniería, firmware, radiofrecuencia, metrología 3D y fabricación aditiva técnica sin comprometer propiedad intelectual ni confidencialidad de entornos industriales. El foco de cada caso es el procedimiento técnico: análisis, instrumentación, ejecución y validación verificable.
+                </p>
+            </div>
+
+            <!-- Experiencia Profesional + Formación Académica -->
+            <div class="cv-grid">
+                <!-- Columna Izquierda: Experiencia Profesional (2002 - Actualidad) -->
+                <div>
+                    <h2 class="sub-heading">Experiencia Profesional (2002 – Actualidad)</h2>
+                    <div class="timeline">
+                        <!-- ArcelorMittal -->
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <span class="exp-company">ArcelorMittal Asturias</span>
+                                <span class="exp-date">2010 – Actualidad</span>
+                            </div>
+                            <div class="exp-role">Operación Crítica Siderúrgica y Logística Ferroviaria Interna</div>
+                            <ul class="exp-list">
+                                <li><strong>2016 – Actualidad | Operador de Tracción Ferroviaria:</strong> Transporte de arrabio líquido en entorno siderúrgico de alta seguridad; aplicación estricta de protocolos ferroviarios y diagnóstico operativo en campo de incidencias electromecánicas y neumáticas.</li>
+                                <li><strong>2015 – 2016 | Expedidor Operador en Parques Internos:</strong> Coordinación logística de materiales y control operativo de flujo en planta.</li>
+                                <li><strong>2010 – 2015 | Operador en Baterías de Coque y Subproductos:</strong> Operación y control de proceso continuo en instalaciones industriales térmicas y químicas.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Proima-Zebrastur -->
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <span class="exp-company">Proima-Zebrastur S.L. (TPA – Televisión del Principado de Asturias)</span>
+                                <span class="exp-date">2007 – 2010</span>
+                            </div>
+                            <div class="exp-role">Operador de Satélite y Radioenlaces Digitales Terrestres</div>
+                            <ul class="exp-list">
+                                <li>Operación en directo con unidad móvil satelital <strong>DSNG</strong> y radioenlaces digitales terrestres para emisiones exteriores (<em>Conexión Asturias</em>).</li>
+                                <li>Gestión de espectro RF, apuntamientos de precisión, ajuste de enlaces y resolución de incidencias técnicas en tiempo real bajo exigencia de emisión en vivo.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TLG -->
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <span class="exp-company">TLG (Televisión Local Gijón)</span>
+                                <span class="exp-date">2002 – 2006</span>
+                            </div>
+                            <div class="exp-role">Técnico Electrónico Audiovisual y de Transmisión</div>
+                            <ul class="exp-list">
+                                <li>Mantenimiento preventivo y correctivo a nivel componente de equipamiento electrónico de estudio, control central y emisión.</li>
+                                <li>Instalación, ajuste con instrumentación y mantenimiento de centros emisores, radioenlaces terrestres, enlaces de fibra óptica y recepción satelital.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formación Académica -->
+                <div>
+                    <h2 class="sub-heading">Formación Académica y Cualificación</h2>
+                    <div class="edu-list">
+                        <div class="edu-item">
+                            <div class="edu-title">Grado en Ingeniería en Tecnologías Industriales</div>
+                            <div class="edu-meta">
+                                <span>UNED</span>
+                                <span>En curso (8 asignaturas / 39 ECTS superados)</span>
+                            </div>
+                        </div>
+
+                        <div class="edu-item">
+                            <div class="edu-title">Técnico Superior en Desarrollo de Productos Electrónicos</div>
+                            <div class="edu-meta">
+                                <span>IES Revilla-Gigedo, Gijón</span>
+                                <span>2001 – 2003 (Ciclo Formativo GS)</span>
+                            </div>
+                        </div>
+
+                        <div class="edu-item">
+                            <div class="edu-title">Técnico Especialista en Electrónica Industrial</div>
+                            <div class="edu-meta">
+                                <span>Colegio San Eutiquio La Salle, Gijón</span>
+                                <span>1995 – 2000 (FP II)</span>
+                            </div>
+                        </div>
+
+                        <!-- Síntesis técnica para lectura directa en CV impreso -->
+                        <div class="edu-item" style="margin-top: 4px; border-left: 2px solid var(--accent-amber);">
+                            <div class="edu-title" style="font-size: 12px; font-family: var(--font-mono); color: var(--accent-amber);">Competencias Técnicas Validadas</div>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+                                Sistemas embebidos y firmware (C/C++, ensamblador 8061), simulación HIL, análisis de espectro SDR y protocolos RF, metrología óptica 3D (ZEISS Inspect), ingeniería inversa de superficies (Geomagic Design X, Fusion 360), fabricación aditiva técnica (PA-CF/ASA), router CNC/Mach3, soldadura TIG/MIG y diagnóstico electromecánico/hidráulico con osciloscopio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN INTERACTIVA DE COMPETENCIAS Y CASOS EN 3 NIVELES
+             ===================================================================== -->
+        <section style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="section-controls">
+                <div>
+                    <h2 class="section-title">Competencias Técnicas y Bancos de Pruebas (3 Niveles)</h2>
+                    <p class="section-desc">
+                        Nivel 1 visible en cabecera &rarr; Clic en cualquier bloque para desplegar <strong>Nivel 2 (Casos Aplicados y Evidencia Fotográfica)</strong> &rarr; Botón interno para abrir <strong>Nivel 3 (Dossier Técnico y Diagramas)</strong>.
+                    </p>
+                </div>
+
+                <div class="filter-bar no-print">
+                    <input type="text" id="search-input" class="search-input" placeholder="Buscar (ej. PA-CF, SDR, ZEISS, 8061, TIG...)">
+                    <button type="button" class="btn-secondary" id="toggle-all-btn" onclick="toggleAllBlocks()">Desplegar Nivel 2</button>
+                </div>
+            </div>
+
+            <div class="disciplines-stack" id="disciplines-list">
+
+                <!-- =============================================================
+                     BLOQUE 01: SISTEMAS EMBEBIDOS, INGENIERÍA INVERSA Y SIMULACIÓN HIL
+                     ============================================================= -->
+                <article class="discipline-card" data-focus="id maint" data-keywords="sistemas embebidos ingenieria inversa hil hardware in the loop ford eec-iv intel 8061 bus j3 eprom ostrich tunerpro xdf arduino visual studio bluetooth torque elm327">
+                    <div class="level1-header" onclick="toggleBlock('block-01')">
+                        <div class="level1-info">
+                            <div class="disc-title-row">
+                                <span class="disc-num">01 //</span>
+                                <h3 class="disc-name">Sistemas Embebidos, Ingeniería Inversa y Validación Hardware-in-the-Loop (HIL)</h3>
+                            </div>
+                            <p class="disc-summary">
+                                Extracción y desensamblado de firmware en arquitectura Intel 8061 (bus J3), creación de definiciones XDF, emulación en tiempo real y desarrollo de bancos de simulación HIL en C++/Visual Studio con telemetría OBD/Bluetooth.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tech-tag">Intel 8061 / Bus J3</span>
+                                <span class="tech-tag">Desensamblado &amp; XDF</span>
+                                <span class="tech-tag">Moates Ostrich 2.0</span>
+                                <span class="tech-tag">Simulación HIL (C++ / VS)</span>
+                                <span class="tech-tag">Stack ELM327 / Bluetooth</span>
+                            </div>
+                        </div>
+
+                        <div class="level1-toggle-area">
+                            <div class="toggle-meta">
+                                <span class="toggle-label">Nivel 2 // 2 Casos</span>
+                                <span class="toggle-project">ECU EEC-IV + Simulador HIL</span>
+                            </div>
+                            <div class="chevron-box">&#9662;</div>
+                        </div>
+                    </div>
+
+                    <div class="level2-drawer" id="block-01">
+                        <div class="level2-banner">
+                            <span style="color: var(--accent-amber);">NIVEL 2 // BANCOS DE PRUEBAS DE SISTEMAS EMBEBIDOS</span>
+                            <span style="color: var(--text-muted);">DOC-REF: EMB-EECIV-HIL</span>
+                        </div>
+
+                        <div class="subcase-grid">
+                            <!-- Caso 01.A -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_01A // IMG_20220202_113110.jpg</span>
+                                            <span style="color: var(--accent-cyan);">BUS J3 / 8061</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20220202_113110.jpg" alt="Centralita Ford EEC-IV abierta con bus J3 cableado, volcado hexadecimal y mapa 3D en pantalla" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5">
+                                                    <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20220202_113110.jpg]</span>
+                                                <span class="fallback-caption">Centralita Ford EEC-IV abierta con bus J3 cableado, volcado hexadecimal y mapa 3D en pantalla</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Centralita Ford EEC-IV abierta con bus J3 cableado, volcado hexadecimal y mapa 3D en pantalla.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 01.A — Ingeniería Inversa en Centralitas Ford EEC-IV (Intel 8061)</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Extracción de firmware en buses paralelos propietarios, ingeniería inversa hardware-software y calibración en tiempo real.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Interfaz de lectura sobre bus de expansión J3, programador EPROM, desensamblador Intel 8061, editor hexadecimal, TunerPro RT (XDF) y emulador Moates Ostrich 2.0.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Acceder, desensamblar y modificar tablas de control (encendido, combustible, lazos de corrección) en ECUs basadas en Intel 8061 sin documentación ni definiciones comerciales.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Volcado íntegro del binario</strong> mediante puerto J3, trazado físico de pistas PCB hacia pines del microcontrolador para identificar rutinas y puertos, elaboración de fichero <strong>XDF</strong> y emulación en vivo con Ostrich 2.0.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Caso 01.B -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_01B // IMG_20251223_172422.jpg</span>
+                                            <span style="color: var(--accent-cyan);">HIL / C++ / BT</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20251223_172422.jpg" alt="Entorno multipantalla con código C++ en Visual Studio, simulación de circuito Arduino y osciloscopio virtual analizando pulsos sincronizados" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5">
+                                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20251223_172422.jpg]</span>
+                                                <span class="fallback-caption">Entorno multipantalla con código C++ en Visual Studio, simulación de circuito Arduino y osciloscopio virtual</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Entorno multipantalla con código C++ en Visual Studio, simulación de circuito Arduino y osciloscopio virtual analizando pulsos sincronizados.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 01.B — Banco de Simulación Hardware-in-the-Loop (HIL) y Telemetría OBD/Bluetooth</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Generación determinista de señales sincronizadas en tiempo real, desarrollo en C++ (Visual Studio) y emulación de protocolos de diagnóstico OBD-II.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Microcontrolador Arduino, Visual Studio (C++), etapa de acondicionamiento de señal, módulo Bluetooth SPP y Torque Pro.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Validar en banco de trabajo las estrategias de inyección y encendido de la ECU EEC-IV simulando un motor en marcha sin activar códigos de fallo (<em>limp mode</em>).</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Síntesis coherente</strong> de trenes de pulsos de cigüeñal (PIP) junto con señales analógicas (MAP, TPS, ECT, Lambda) e implementación de stack <strong>ELM327 por Bluetooth</strong> hacia Torque para monitorizar en vivo las consignas generadas.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="level3-trigger-bar">
+                            <span class="mono" style="font-size: 11px; color: var(--text-muted);">Documentación técnica extendida disponible (Diagrama SVG de lazo cerrado HIL + Tabla de señales)</span>
+                            <button type="button" class="btn-dossier" onclick="toggleDossier('dossier-01')">
+                                <span>&#9783; Abrir Dossier Técnico Completo (Nivel 3)</span>
+                            </button>
+                        </div>
+
+                        <!-- NIVEL 3: DOSSIER TÉCNICO 01 -->
+                        <div class="level3-dossier" id="dossier-01">
+                            <div class="dossier-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="dossier-badge">NIVEL 3 // DOSSIER TÉCNICO</span>
+                                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">ARQUITECTURA DE LAZO CERRADO HIL &amp; BUS J3</span>
+                                </div>
+                                <button type="button" class="btn-close-dossier" onclick="toggleDossier('dossier-01')">Cerrar Dossier [ESC]</button>
+                            </div>
+
+                            <div class="diagram-box">
+                                <span class="diagram-caption">Diagrama de Bloques — Lazo Cerrado Hardware-in-the-Loop (Simulador &rarr; EEC-IV &rarr; Torque)</span>
+                                <svg viewBox="0 0 820 148" style="width: 100%; min-width: 620px; height: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+                                    <rect x="10" y="20" width="215" height="92" rx="4" fill="#161920" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <text x="117" y="43" fill="#f3f4f6" text-anchor="middle" font-weight="bold">SIMULADOR HIL (ARDUINO)</text>
+                                    <text x="117" y="61" fill="#9ca3af" text-anchor="middle" font-size="10">Firmware C++ (Visual Studio)</text>
+                                    <text x="117" y="78" fill="#22d3ee" text-anchor="middle" font-size="9.5">Timers IRQ: PIP + Analógicas</text>
+                                    <text x="117" y="95" fill="#fbbf24" text-anchor="middle" font-size="9.5">Emulador Stack ELM327 / UART</text>
+
+                                    <line x1="225" y1="54" x2="298" y2="54" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <polygon points="298,50 306,54 298,58" fill="#22d3ee"/>
+                                    <text x="264" y="45" fill="#d1d5db" text-anchor="middle" font-size="9">PIP + Sensores</text>
+
+                                    <rect x="306" y="12" width="215" height="76" rx="4" fill="#161920" stroke="#4b5563" stroke-width="1.5"/>
+                                    <text x="413" y="34" fill="#f3f4f6" text-anchor="middle" font-weight="bold">ECU FORD EEC-IV (8061)</text>
+                                    <text x="413" y="51" fill="#9ca3af" text-anchor="middle" font-size="10">Conector 60 pines + Bus J3</text>
+                                    <text x="413" y="69" fill="#22d3ee" text-anchor="middle" font-size="9.5">Emulación Ostrich 2.0 + XDF</text>
+
+                                    <line x1="521" y1="50" x2="594" y2="50" stroke="#4b5563" stroke-width="1.5"/>
+                                    <polygon points="594,46 602,50 594,54" fill="#4b5563"/>
+
+                                    <rect x="602" y="12" width="208" height="76" rx="4" fill="#161920" stroke="#4b5563" stroke-width="1.5"/>
+                                    <text x="706" y="34" fill="#f3f4f6" text-anchor="middle" font-weight="bold">RESPUESTA INY. / ENC.</text>
+                                    <text x="706" y="51" fill="#9ca3af" text-anchor="middle" font-size="10">Pulsos Inyectores + SPOUT</text>
+                                    <text x="706" y="69" fill="#fbbf24" text-anchor="middle" font-size="9.5">Verificación Osciloscopio</text>
+
+                                    <line x1="225" y1="98" x2="345" y2="120" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                    <polygon points="344,116 352,121 343,124" fill="#fbbf24"/>
+                                    <text x="278" y="125" fill="#fbbf24" text-anchor="middle" font-size="9">Bluetooth SPP</text>
+
+                                    <rect x="353" y="102" width="250" height="36" rx="4" fill="#161920" stroke="#fbbf24" stroke-width="1.5"/>
+                                    <text x="478" y="124" fill="#fbbf24" text-anchor="middle" font-weight="bold">TORQUE PRO (TELEMETRÍA CONSIGNA)</text>
+                                </svg>
+                            </div>
+
+                            <div class="tech-table-wrap">
+                                <table class="tech-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Señal / Subsistema</th>
+                                            <th>Parámetro Eléctrico / Protocolo</th>
+                                            <th>Tolerancia / Implementación Verificada</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-key">Señal PIP (Cigüeñal)</td>
+                                            <td>Onda cuadrada 0–12 V (4 pulsos/rev)</td>
+                                            <td>Generación por interrupciones hardware (600–6500 RPM) con error de periodo &lt; 0,2%.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Sensores Analógicos</td>
+                                            <td>MAP/MAF, TPS, ECT, IAT (0–5 V)</td>
+                                            <td>Salidas filtradas RC coherentes con carga/RPM para evitar códigos de fallo FMEM.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Sonda Lambda (HEGO)</td>
+                                            <td>Conmutación 0,1 V (pobre) &harr; 0,85 V (rico)</td>
+                                            <td>Simulación de lazo cerrado estequiométrico sincronizada con tiempo de inyección.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Telemetría BT / ELM327</td>
+                                            <td>UART Bluetooth SPP @ 38400/9600 bps</td>
+                                            <td>Respuesta a comandos AT y PIDs Modo 01 en tiempo real sobre interfaz Torque Pro.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- =============================================================
+                     BLOQUE 02: RADIOFRECUENCIA, ANÁLISIS SDR Y PROTOCOLOS INALÁMBRICOS
+                     ============================================================= -->
+                <article class="discipline-card" data-focus="id maint" data-keywords="radiofrecuencia rf sdr sdrsharp espectro tpms presion neumaticos 433 mhz fsk ask manchester audacity cc1101 arduino torque modo 22 pids dsng radioenlaces">
+                    <div class="level1-header" onclick="toggleBlock('block-02')">
+                        <div class="level1-info">
+                            <div class="disc-title-row">
+                                <span class="disc-num">02 //</span>
+                                <h3 class="disc-name">Radiofrecuencia, Análisis de Espectro SDR y Protocolos Inalámbricos</h3>
+                            </div>
+                            <p class="disc-summary">
+                                Respaldado por 8 años de operación profesional en radioenlaces terrestres, unidades móviles satelitales DSNG y centros emisores (2002–2010), complementado con análisis espectral SDR, demodulación Manchester y receptores autónomos CC1101.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tech-tag">Análisis Espectral SDR#</span>
+                                <span class="tech-tag">ASK / OOK / 2-FSK</span>
+                                <span class="tech-tag">Codificación Manchester &amp; CRC-8</span>
+                                <span class="tech-tag">Arduino + Transceptor CC1101</span>
+                                <span class="tech-tag">PIDs Modo 22 (220001–220004)</span>
+                            </div>
+                        </div>
+
+                        <div class="level1-toggle-area">
+                            <div class="toggle-meta">
+                                <span class="toggle-label">Nivel 2 // Caso Aplicado</span>
+                                <span class="toggle-project">Decodificación RF TPMS + OBD Modo 22</span>
+                            </div>
+                            <div class="chevron-box">&#9662;</div>
+                        </div>
+                    </div>
+
+                    <div class="level2-drawer" id="block-02">
+                        <div class="level2-banner">
+                            <span style="color: var(--accent-amber);">NIVEL 2 // BANCO DE PRUEBAS DE TELEMETRÍA INALÁMBRICA (433,92 MHz)</span>
+                            <span style="color: var(--text-muted);">DOC-REF: RF-SDR-TPMS</span>
+                        </div>
+
+                        <div class="subcase-grid">
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_02 // sdr-tpms-espectro.jpg</span>
+                                            <span style="color: var(--accent-cyan);">433.92 MHz</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/sdr-tpms-espectro.jpg" alt="Captura espectral en SDR# de sensor TPMS 433.92 MHz, cronograma Manchester y receptor CC1101" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <!-- Fallback SVG Técnico de Cascada Espectral + Cronograma Manchester -->
+                                            <div class="evidence-fallback" style="padding: 8px;">
+                                                <svg viewBox="0 0 320 155" style="width: 100%; height: auto; font-family: 'JetBrains Mono', monospace;">
+                                                    <rect x="2" y="2" width="316" height="151" rx="3" fill="#0d1117" stroke="#252b36"/>
+                                                    <!-- Espectro RF -->
+                                                    <text x="12" y="16" fill="#22d3ee" font-size="8.5" font-weight="bold">SDR# SPECTRUM // 433.920 MHz (FSK/ASK)</text>
+                                                    <polyline points="12,55 60,54 110,55 135,52 145,22 152,50 168,22 178,53 210,55 308,54" fill="none" stroke="#22d3ee" stroke-width="1.4"/>
+                                                    <line x1="156" y1="19" x2="156" y2="60" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="2 2"/>
+                                                    <!-- Cronograma Manchester -->
+                                                    <text x="12" y="76" fill="#fbbf24" font-size="8.5" font-weight="bold">AUDACITY // DEMODULACIÓN MANCHESTER</text>
+                                                    <polyline points="12,102 28,102 28,86 44,86 44,102 60,102 60,86 76,86 76,102 108,102 108,86 124,86 124,102 140,102 140,86 172,86 172,102 188,102 188,86 204,86 204,102 236,102 236,86 252,86 252,102 308,102" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+                                                    <text x="160" y="122" fill="#9ca3af" font-size="8" text-anchor="middle">[img/sdr-tpms-espectro.jpg] — ID 32b + Presión + Temp + CRC-8</text>
+                                                    <text x="160" y="138" fill="#22d3ee" font-size="8" text-anchor="middle">Arduino + CC1101 &rarr; PIDs 220001..220004 (Torque Pro)</text>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Captura espectral en SDR# (433,92 MHz), análisis temporal Manchester en Audacity y telemetría de 4 ruedas en Torque.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 02 — Decodificación de Telemetría Inalámbrica TPMS (433,92 MHz) e Integración OBD Modo 22</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Análisis de espectro RF, demodulación temporal de símbolos, ingeniería inversa de protocolos inalámbricos sin documentación y programación SPI de transceptores.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Receptor SDR, SDR# (waterfall), Audacity (medida de ancho de pulso en &mu;s), cámara presurizada de prueba, Arduino, transceptor CC1101 y Torque Pro.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Capturar, decodificar y validar las ráfagas RF de sensores de presión de neumáticos (TPMS) en 433,92 MHz para representar las 4 ruedas simultáneamente en pantalla móvil.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Aislamiento completo de campos</strong> (Preámbulo, ID único de 32 bits, Presión, Temperatura y CRC-8) tras excitación controlada; receptor autónomo Arduino+CC1101 emulando respuestas <strong>UDS Modo 22 (PIDs 220001–220004)</strong> hacia 4 diales en Torque.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="level3-trigger-bar">
+                            <span class="mono" style="font-size: 11px; color: var(--text-muted);">Documentación técnica extendida disponible (Estructura de trama Manchester + Tramas ELM327 Modo 22)</span>
+                            <button type="button" class="btn-dossier" onclick="toggleDossier('dossier-02')">
+                                <span>&#9783; Abrir Dossier Técnico Completo (Nivel 3)</span>
+                            </button>
+                        </div>
+
+                        <!-- NIVEL 3: DOSSIER TÉCNICO 02 -->
+                        <div class="level3-dossier" id="dossier-02">
+                            <div class="dossier-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="dossier-badge">NIVEL 3 // DOSSIER TÉCNICO</span>
+                                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">ESTRUCTURA DE TRAMA MANCHESTER TPMS &amp; EMULACIÓN UDS MODO 22</span>
+                                </div>
+                                <button type="button" class="btn-close-dossier" onclick="toggleDossier('dossier-02')">Cerrar Dossier [ESC]</button>
+                            </div>
+
+                            <div class="diagram-box">
+                                <span class="diagram-caption">Anatomía de Trama Decodificada (Codificación Diferencial Manchester @ 433,92 MHz)</span>
+                                <svg viewBox="0 0 800 92" style="width: 100%; min-width: 600px; height: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+                                    <rect x="10" y="16" width="110" height="54" rx="3" fill="#161920" stroke="#4b5563" stroke-width="1.5"/>
+                                    <text x="65" y="40" fill="#d1d5db" text-anchor="middle" font-weight="bold">PREÁMBULO</text>
+                                    <text x="65" y="56" fill="#9ca3af" text-anchor="middle" font-size="9.5">Sync AGC (16 bits)</text>
+
+                                    <rect x="126" y="16" width="185" height="54" rx="3" fill="#161920" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <text x="218" y="40" fill="#22d3ee" text-anchor="middle" font-weight="bold">ID SENSOR ÚNICO</text>
+                                    <text x="218" y="56" fill="#d1d5db" text-anchor="middle" font-size="9.5">32 bits (Posición Rueda)</text>
+
+                                    <rect x="317" y="16" width="145" height="54" rx="3" fill="#161920" stroke="#fbbf24" stroke-width="1.5"/>
+                                    <text x="389" y="40" fill="#fbbf24" text-anchor="middle" font-weight="bold">PRESIÓN (BYTE A)</text>
+                                    <text x="389" y="56" fill="#d1d5db" text-anchor="middle" font-size="9.5">8 bits (Res. 0,02 bar)</text>
+
+                                    <rect x="468" y="16" width="145" height="54" rx="3" fill="#161920" stroke="#fbbf24" stroke-width="1.5"/>
+                                    <text x="540" y="40" fill="#fbbf24" text-anchor="middle" font-weight="bold">TEMP. (BYTE B)</text>
+                                    <text x="540" y="56" fill="#d1d5db" text-anchor="middle" font-size="9.5">8 bits (Offset +40 °C)</text>
+
+                                    <rect x="619" y="16" width="170" height="54" rx="3" fill="#161920" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <text x="704" y="40" fill="#22d3ee" text-anchor="middle" font-weight="bold">ESTADO + CRC-8</text>
+                                    <text x="704" y="56" fill="#d1d5db" text-anchor="middle" font-size="9.5">Validación Integridad</text>
+                                </svg>
+                            </div>
+
+                            <div class="tech-table-wrap">
+                                <table class="tech-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Petición Torque (PID)</th>
+                                            <th>Respuesta Arduino (Hex)</th>
+                                            <th>Ecuación Presión (bar)</th>
+                                            <th>Ecuación Temperatura (°C)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-key">220001 (Del. Izq. FL)</td>
+                                            <td class="mono">62 00 01 73 41 &gt;</td>
+                                            <td><code>A/50</code> &rarr; 115 / 50 = <strong>2,30 bar</strong></td>
+                                            <td><code>B-40</code> &rarr; 65 - 40 = <strong>25 °C</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">220002 (Del. Der. FR)</td>
+                                            <td class="mono">62 00 02 74 42 &gt;</td>
+                                            <td><code>A/50</code> &rarr; 116 / 50 = <strong>2,32 bar</strong></td>
+                                            <td><code>B-40</code> &rarr; 66 - 40 = <strong>26 °C</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">220003 (Tras. Izq. RL)</td>
+                                            <td class="mono">62 00 03 6E 40 &gt;</td>
+                                            <td><code>A/50</code> &rarr; 110 / 50 = <strong>2,20 bar</strong></td>
+                                            <td><code>B-40</code> &rarr; 64 - 40 = <strong>24 °C</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">220004 (Tras. Der. RR)</td>
+                                            <td class="mono">62 00 04 6E 40 &gt;</td>
+                                            <td><code>A/50</code> &rarr; 110 / 50 = <strong>2,20 bar</strong></td>
+                                            <td><code>B-40</code> &rarr; 64 - 40 = <strong>24 °C</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- =============================================================
+                     BLOQUE 03: METROLOGÍA ÓPTICA 3D, INGENIERÍA INVERSA CAD Y PA-CF
+                     ============================================================= -->
+                <article class="discipline-card" data-focus="id" data-keywords="metrologia optica 3d escaner laser creality raptor zeiss inspect gom cubicaje camaras combustion geomagic design x fusion 360 colector admision pa-cf asa ender 5 max">
+                    <div class="level1-header" onclick="toggleBlock('block-03')">
+                        <div class="level1-info">
+                            <div class="disc-title-row">
+                                <span class="disc-num">03 //</span>
+                                <h3 class="disc-name">Metrología Óptica 3D, Ingeniería Inversa CAD y Fabricación Aditiva Técnica (PA-CF / ASA)</h3>
+                            </div>
+                            <p class="disc-summary">
+                                Digitalización láser azul con Creality Raptor, inspección dimensional y cubicaje en ZEISS Inspect, reconstrucción de superficies NURBS en Geomagic Design X, diseño paramétrico en Fusion 360 y fabricación funcional en polímeros reforzados (PA-CF).
+                            </p>
+                            <div class="tag-row">
+                                <span class="tech-tag">Escáner Láser Creality Raptor</span>
+                                <span class="tech-tag">ZEISS Inspect (Cubicaje ±0,15 cc)</span>
+                                <span class="tech-tag">Geomagic Design X (NURBS)</span>
+                                <span class="tech-tag">Autodesk Fusion 360</span>
+                                <span class="tech-tag">Poliamida PA-CF / Ender 5 Max</span>
+                            </div>
+                        </div>
+
+                        <div class="level1-toggle-area">
+                            <div class="toggle-meta">
+                                <span class="toggle-label">Nivel 2 // 2 Casos</span>
+                                <span class="toggle-project">Cubicaje ZEISS + Colector PA-CF</span>
+                            </div>
+                            <div class="chevron-box">&#9662;</div>
+                        </div>
+                    </div>
+
+                    <div class="level2-drawer" id="block-03">
+                        <div class="level2-banner">
+                            <span style="color: var(--accent-amber);">NIVEL 2 // BANCOS DE PRUEBAS DE METROLOGÍA E INGENIERÍA DE MATERIALES</span>
+                            <span style="color: var(--text-muted);">DOC-REF: MET-ZEISS-PACF</span>
+                        </div>
+
+                        <div class="subcase-grid">
+                            <!-- Caso 03.A -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <!-- Foto 1: Escaneo Láser Azul -->
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_03A_1 // IMG_20251016_214519.jpg</span>
+                                            <span style="color: var(--accent-cyan);">LÁSER AZUL</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20251016_214519.jpg" alt="Escaneo óptico láser azul Creality Raptor con marcadores de referencia" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5">
+                                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20251016_214519.jpg]</span>
+                                                <span class="fallback-caption">Escaneo óptico láser azul con marcadores de referencia</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Digitalización óptica láser azul (Creality Raptor) con marcadores fotogramétricos de referencia.
+                                        </div>
+                                    </div>
+
+                                    <!-- Foto 2: Captura ZEISS Inspect -->
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_03A_2 // zeiss-cubicaje-culata.jpg</span>
+                                            <span style="color: var(--accent-amber);">±0,15 cc</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/zeiss-cubicaje-culata.jpg" alt="Inspección dimensional y cálculo volumétrico en ZEISS Inspect" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <!-- Fallback SVG Técnico ZEISS Inspect -->
+                                            <div class="evidence-fallback" style="padding: 8px;">
+                                                <svg viewBox="0 0 320 140" style="width: 100%; height: auto; font-family: 'JetBrains Mono', monospace;">
+                                                    <rect x="2" y="2" width="316" height="136" rx="3" fill="#0d1117" stroke="#252b36"/>
+                                                    <text x="12" y="16" fill="#22d3ee" font-size="8.5" font-weight="bold">ZEISS INSPECT // CUBICAJE CÁMARAS (cm³)</text>
+                                                    <ellipse cx="95" cy="66" rx="52" ry="34" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.3"/>
+                                                    <circle cx="80" cy="64" r="14" fill="none" stroke="#fbbf24" stroke-width="1"/>
+                                                    <circle cx="112" cy="64" r="11" fill="none" stroke="#fbbf24" stroke-width="1"/>
+                                                    <line x1="25" y1="100" x2="170" y2="100" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 2"/>
+                                                    <text x="182" y="45" fill="#f3f4f6" font-size="8.5">Plano Best-Fit: Junta</text>
+                                                    <text x="182" y="61" fill="#22d3ee" font-size="8.5">Vol. ZEISS: 44,82 cm³</text>
+                                                    <text x="182" y="77" fill="#fbbf24" font-size="8.5">Vol. Bureta: 44,90 cm³</text>
+                                                    <text x="182" y="93" fill="#d1d5db" font-size="8.5">Delta: ±0,15 cc</text>
+                                                    <text x="160" y="124" fill="#6b7280" font-size="8" text-anchor="middle">[img/zeiss-cubicaje-culata.jpg]</text>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Cálculo volumétrico en ZEISS Inspect sobre plano Best-Fit de junta contrastado con bureta física.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 03.A — Metrología Dimensional y Cubicaje Digital en ZEISS Inspect</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Digitalización óptica láser sin contacto, alineación geométrica <em>Best-Fit</em>, cierre de mallas y análisis volumétrico/superficial de precisión.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Escáner láser azul Creality Raptor con marcadores de referencia, spray revelador mate de grano fino, ZEISS Inspect (GOM) y bureta graduada física.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Determinar el volumen exacto (cm³) de cámaras de combustión de culata y cuantificar desviaciones geométricas entre cilindros.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Ajuste de plano Best-Fit</strong> sobre el plano de junta rectificado, cierre de malla y cálculo volumétrico en ZEISS Inspect con correlación frente a bureta física dentro de <strong>±0,15 cc</strong>, además de reconstrucción de piezas complejas sin planos de origen.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Caso 03.B -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <!-- Foto 1: CAD + Laminador + Pieza -->
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_03B_1 // IMG_20240712_141019.jpg</span>
+                                            <span style="color: var(--accent-cyan);">FUSION 360 &rarr; PA-CF</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20240712_141019.jpg" alt="Diseño CAD en Fusion 360, laminado CAM y colector impreso en PA-CF junto al carburador" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5">
+                                                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20240712_141019.jpg]</span>
+                                                <span class="fallback-caption">Diseño CAD en Fusion 360, laminado CAM y colector impreso en PA-CF</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Diseño CAD en Fusion 360, laminado CAM y colector impreso en PA-CF junto al carburador.
+                                        </div>
+                                    </div>
+
+                                    <!-- Foto 2: Ensamblaje sobre carburador -->
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_03B_2 // IMG_20240712_141525.jpg</span>
+                                            <span style="color: var(--accent-amber);">AJUSTE BRIDA</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20240712_141525.jpg" alt="Ensamblaje físico verificando ajuste y estanqueidad de brida en colector PA-CF" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5">
+                                                    <circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20240712_141525.jpg]</span>
+                                                <span class="fallback-caption">Ensamblaje físico verificando ajuste y estanqueidad de brida</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Ensamblaje físico verificando planitud, ajuste de tornillería y estanqueidad de brida.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 03.B — Ingeniería Inversa de Superficies y Colector de Admisión Funcional en PA-CF</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Reconstrucción de superficies orgánicas (NURBS), modelado paramétrico de conductos curvos y criterio de selección de polímeros de ingeniería para servicio severo.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Geomagic Design X, Autodesk Fusion 360, impresora Creality Ender 5 Max modificada (cerramiento térmico, cadena portacables, hotend 300 °C, boquilla endurecida) y secador de filamento.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Diseñar y fabricar un colector de admisión curvo para adaptar un carburador moderno al cilindro de una Vespa, soportando temperatura radiada, vapores de gasolina con etanol y carga mecánica en voladizo.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Selección técnica de poliamida con fibra de carbono (PA-CF)</strong> por su resistencia química a hidrocarburos/etanol, temperatura de deflexión <strong>HDT &gt; 150 °C</strong> y rigidez frente al par de apriete; ensamblaje verificado sobre carburador real con estanqueidad total.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="level3-trigger-bar">
+                            <span class="mono" style="font-size: 11px; color: var(--text-muted);">Documentación técnica extendida disponible (Tabla comparativa de materiales PA-CF vs ASA/PETG/PLA + Flujo metrológico)</span>
+                            <button type="button" class="btn-dossier" onclick="toggleDossier('dossier-03')">
+                                <span>&#9783; Abrir Dossier Técnico Completo (Nivel 3)</span>
+                            </button>
+                        </div>
+
+                        <!-- NIVEL 3: DOSSIER TÉCNICO 03 -->
+                        <div class="level3-dossier" id="dossier-03">
+                            <div class="dossier-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="dossier-badge">NIVEL 3 // DOSSIER TÉCNICO</span>
+                                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">INGENIERÍA DE MATERIALES (PA-CF) &amp; PROTOCOLO METROLÓGICO</span>
+                                </div>
+                                <button type="button" class="btn-close-dossier" onclick="toggleDossier('dossier-03')">Cerrar Dossier [ESC]</button>
+                            </div>
+
+                            <div class="tech-table-wrap" style="margin-bottom: 16px;">
+                                <table class="tech-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Polímero Evaluado</th>
+                                            <th>HDT (0,45 MPa)</th>
+                                            <th>Resistencia Química (Gasolina / Etanol)</th>
+                                            <th>Rigidez / Fluencia bajo Apriete</th>
+                                            <th>Dictamen Aplicación Admisión</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-key">PA-CF (Seleccionado)</td>
+                                            <td><strong>155 – 175 °C</strong></td>
+                                            <td>Excelente (inerte a hidrocarburos y aceites)</td>
+                                            <td>Alta (módulo elevado por fibra corta de carbono)</td>
+                                            <td><span class="badge-ok">APTO SERVICIO MOTOR</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">ASA Técnico</td>
+                                            <td>95 – 100 °C</td>
+                                            <td>Moderada (atacable por aromáticos del combustible)</td>
+                                            <td>Media (válido para carrocería/defensas exteriores)</td>
+                                            <td><span class="badge-warn">APTO EXTERIOR / NO COMBUSTIBLE</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">PETG / PLA Estándar</td>
+                                            <td>55 – 72 °C</td>
+                                            <td>Baja / Degradación y reblandecimiento</td>
+                                            <td>Fluencia (<em>creep</em>) inmediata bajo par de brida</td>
+                                            <td><span class="badge-warn">DESCARTADO (SOLO PROTOTIPO VISUAL)</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="tech-table-wrap">
+                                <table class="tech-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fase Flujo</th>
+                                            <th>Herramienta / Máquina</th>
+                                            <th>Parámetro de Control Verificado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-key">1. Digitalización 3D</td>
+                                            <td>Creality Raptor (Láser Azul)</td>
+                                            <td>Captura con marcadores de referencia y revelador mate para evitar reflexiones especulares.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">2. Inspección ZEISS</td>
+                                            <td>ZEISS Inspect (GOM)</td>
+                                            <td>Alineación Best-Fit sobre plano de junta; cubicaje volumétrico (±0,15 cc) y control de desviación &lt; 0,08 mm.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">3. Superficies &amp; CAD</td>
+                                            <td>Geomagic Design X + Fusion 360</td>
+                                            <td>Extracción NURBS continuidad G2, seccionado de conductos internos y diseño de bridas planas.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">4. Extrusión Técnica</td>
+                                            <td>Ender 5 Max Modificada</td>
+                                            <td>Secado previo de PA-CF (70 °C / 6 h), boquilla acero endurecido 285 °C y cámara cerrada estabilizada.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- =============================================================
+                     BLOQUE 04: INSTRUMENTACIÓN, DISEÑO DE PCBs Y SISTEMAS ELECTROMECÁNICOS
+                     ============================================================= -->
+                <article class="discipline-card" data-focus="id maint" data-keywords="instrumentacion diseno pcb fusion 360 electronics marimba midi 61 teclas piezoelectricos multiplexacion anti-crosstalk fender rhodes altavoces philips mkp">
+                    <div class="level1-header" onclick="toggleBlock('block-04')">
+                        <div class="level1-info">
+                            <div class="disc-title-row">
+                                <span class="disc-num">04 //</span>
+                                <h3 class="disc-name">Instrumentación, Diseño de PCBs y Sistemas Electromecánicos de Precisión</h3>
+                            </div>
+                            <p class="disc-summary">
+                                Diseño electrónico integral (esquemático, rutado PCB doble cara y modelo 3D en Fusion 360 Electronics) para adquisición multiplexada de 61 transductores piezoeléctricos, junto con calibración micrométrica de transductores electromagnéticos (Fender Rhodes).
+                            </p>
+                            <div class="tag-row">
+                                <span class="tech-tag">Fusion 360 Electronics (PCB 2 capas)</span>
+                                <span class="tech-tag">61 Sensores Piezoeléctricos MUX</span>
+                                <span class="tech-tag">Filtrado Anti-Crosstalk (&lt;2 ms)</span>
+                                <span class="tech-tag">Calibración Fender Rhodes</span>
+                                <span class="tech-tag">Transductores &amp; Filtros MKP</span>
+                            </div>
+                        </div>
+
+                        <div class="level1-toggle-area">
+                            <div class="toggle-meta">
+                                <span class="toggle-label">Nivel 2 // 2 Casos</span>
+                                <span class="toggle-project">Marimba MIDI PCB + Fender Rhodes</span>
+                            </div>
+                            <div class="chevron-box">&#9662;</div>
+                        </div>
+                    </div>
+
+                    <div class="level2-drawer" id="block-04">
+                        <div class="level2-banner">
+                            <span style="color: var(--accent-amber);">NIVEL 2 // DISEÑO ELECTRÓNICO Y CALIBRACIÓN DE TRANSDUCTORES</span>
+                            <span style="color: var(--text-muted);">DOC-REF: PCB-MIDI-RHODES</span>
+                        </div>
+
+                        <div class="subcase-grid">
+                            <!-- Caso 04.A -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_04A // IMG_20261002_161119.jpg</span>
+                                            <span style="color: var(--accent-cyan);">PCB + 3D + PROTOTIPO</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20261002_161119.jpg" alt="Modelo 3D de placa, rutado PCB doble cara, esquema eléctrico y prototipo físico con sensor piezoeléctrico en banco" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20261002_161119.jpg]</span>
+                                                <span class="fallback-caption">Modelo 3D de placa, rutado PCB doble cara, esquema eléctrico y prototipo físico con sensor piezoeléctrico</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Modelo 3D de placa, rutado PCB doble cara, esquema eléctrico y prototipo físico con sensor piezoeléctrico en banco.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 04.A — Diseño de Hardware y Adquisición Multicapa: Marimba MIDI de 61 Teclas</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Diseño completo ECAD/MCAD (esquema eléctrico, rutado PCB doble cara e integración mecánica 3D), acondicionamiento analógico de alta impedancia y firmware de baja latencia.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Autodesk Fusion 360 Electronics (ECAD + 3D), protoboard de validación, osciloscopio, multiplexores analógicos de alta velocidad, diodos Zener de protección y transductores piezoeléctricos.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Capturar simultáneamente 61 láminas percutidas con rango dinámico completo (velocidad MIDI 1–127) evitando disparos falsos por vibración mecánica transmitida por el bastidor.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>PCB doble cara rutada y modelada en 3D</strong> con etapa de protección contra sobretensión piezoeléctrica, barrido multiplexado de 61 canales y algoritmo digital <strong>anti-crosstalk</strong> con latencia total inferior a 2 ms.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Caso 04.B -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_04B // IMG_0919.jpg</span>
+                                            <span style="color: var(--accent-amber);">CALIBRACIÓN 0,1 mm</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_0919.jpg" alt="Calibración de precisión en Fender Rhodes abierto" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5">
+                                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_0919.jpg]</span>
+                                                <span class="fallback-caption">Calibración de precisión en Fender Rhodes abierto</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Calibración de precisión nota por nota (distancia pastilla-resonador y acción mecánica) en Fender Rhodes abierto.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 04.B — Restauración, Calibración Micrométrica y Ajuste de Transductores Electromecánicos</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Ajuste electromecánico de precisión submilimétrica, alineación axial de bobinas móviles y rehabilitación de electrónica analógica pasiva.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Herramienta calibrada de ajuste de barras de tono, galgas de distancia, multímetro, medidor ESR/capacidad y condensadores MKP de polipropileno metalizado.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Restaurar la respuesta armónica, dinámica y eléctrica de sistemas electromecánicos híbridos clásicos (Fender Rhodes de 73 notas y altavoces Philips vintage).</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Calibración individual</strong> de altura y distancia entre varillas resonadoras (<em>tines</em>) y pastillas electromagnéticas en décimas de milímetro; reconado con centrado axial en entrehierro y recapping de filtros divisores con <strong>condensadores MKP</strong>.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="level3-trigger-bar">
+                            <span class="mono" style="font-size: 11px; color: var(--text-muted);">Documentación técnica extendida disponible (Cadena SVG de adquisición piezoeléctrica + Parámetros)</span>
+                            <button type="button" class="btn-dossier" onclick="toggleDossier('dossier-04')">
+                                <span>&#9783; Abrir Dossier Técnico Completo (Nivel 3)</span>
+                            </button>
+                        </div>
+
+                        <!-- NIVEL 3: DOSSIER TÉCNICO 04 -->
+                        <div class="level3-dossier" id="dossier-04">
+                            <div class="dossier-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="dossier-badge">NIVEL 3 // DOSSIER TÉCNICO</span>
+                                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">CADENA DE ACONDICIONAMIENTO PIEZOELÉCTRICO &amp; AJUSTE TRANSDUCTORES</span>
+                                </div>
+                                <button type="button" class="btn-close-dossier" onclick="toggleDossier('dossier-04')">Cerrar Dossier [ESC]</button>
+                            </div>
+
+                            <div class="diagram-box">
+                                <span class="diagram-caption">Arquitectura de Adquisición Analógica — 61 Canales Piezoeléctricos Multiplexados</span>
+                                <svg viewBox="0 0 800 88" style="width: 100%; min-width: 600px; height: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+                                    <rect x="10" y="16" width="150" height="54" rx="3" fill="#161920" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <text x="85" y="39" fill="#f3f4f6" text-anchor="middle" font-weight="bold">61 PIEZOS</text>
+                                    <text x="85" y="55" fill="#9ca3af" text-anchor="middle" font-size="9.5">Transductores Impacto</text>
+
+                                    <line x1="160" y1="43" x2="195" y2="43" stroke="#fbbf24" stroke-width="1.5"/>
+                                    <polygon points="195,39 203,43 195,47" fill="#fbbf24"/>
+
+                                    <rect x="203" y="16" width="180" height="54" rx="3" fill="#161920" stroke="#fbbf24" stroke-width="1.5"/>
+                                    <text x="293" y="39" fill="#fbbf24" text-anchor="middle" font-weight="bold">PROTECCIÓN + RC</text>
+                                    <text x="293" y="55" fill="#d1d5db" text-anchor="middle" font-size="9.5">Clamping Zener + Descarga</text>
+
+                                    <line x1="383" y1="43" x2="418" y2="43" stroke="#fbbf24" stroke-width="1.5"/>
+                                    <polygon points="418,39 426,43 418,47" fill="#fbbf24"/>
+
+                                    <rect x="426" y="16" width="175" height="54" rx="3" fill="#161920" stroke="#4b5563" stroke-width="1.5"/>
+                                    <text x="513" y="39" fill="#f3f4f6" text-anchor="middle" font-weight="bold">MUX ANALÓGICOS</text>
+                                    <text x="513" y="55" fill="#9ca3af" text-anchor="middle" font-size="9.5">Barrido Alta Velocidad</text>
+
+                                    <line x1="601" y1="43" x2="636" y2="43" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <polygon points="636,39 644,43 636,47" fill="#22d3ee"/>
+
+                                    <rect x="644" y="16" width="145" height="54" rx="3" fill="#161920" stroke="#22d3ee" stroke-width="1.5"/>
+                                    <text x="716" y="39" fill="#22d3ee" text-anchor="middle" font-weight="bold">MCU + DSP</text>
+                                    <text x="716" y="55" fill="#d1d5db" text-anchor="middle" font-size="9.5">Anti-Crosstalk (&lt;2 ms)</text>
+                                </svg>
+                            </div>
+
+                            <div class="tech-table-wrap">
+                                <table class="tech-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Subsistema</th>
+                                            <th>Especificación de Diseño / Calibración</th>
+                                            <th>Resultado Verificado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-key">PCB Doble Cara</td>
+                                            <td>Plano de masa continuo, aislamiento entre pistas analógicas y relojes MUX</td>
+                                            <td>Reducción de ruido de conmutación y lectura limpia de picos de baja velocidad.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Algoritmo Peak-Hold</td>
+                                            <td>Ventana de muestreo de 1,8 ms + rechazo adaptativo de canales adyacentes</td>
+                                            <td>Eliminación total de disparos parásitos por vibración del bastidor de madera.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Fender Rhodes</td>
+                                            <td>Ajuste de escapement, strike line, inclinación de tonebar y distancia pickup</td>
+                                            <td>Equilibrio armónico y relación fundamental/sobretono uniforme en las 73 teclas.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- =============================================================
+                     BLOQUE 05: MÁQUINA HERRAMIENTA CNC, DIAGNÓSTICO ELECTROMECÁNICO E HIDRÁULICA
+                     ============================================================= -->
+                <article class="discipline-card" data-focus="maint id" data-keywords="maquina herramienta cnc control movimiento drivers ethernet eje z osciloscopio hidraulica bosch ke-jetronic eha plastigauge diferencial autoblocante tig mig">
+                    <div class="level1-header" onclick="toggleBlock('block-05')">
+                        <div class="level1-info">
+                            <div class="disc-title-row">
+                                <span class="disc-num">05 //</span>
+                                <h3 class="disc-name">Máquina Herramienta CNC, Diagnóstico Electromecánico e Hidráulica de Precisión</h3>
+                            </div>
+                            <p class="disc-summary">
+                                Arquitectura eléctrica y control de movimiento CNC (drivers paso a paso, controladora Ethernet, eje Z mecanizado), diagnóstico con osciloscopio en campo, overhaul hidráulico Bosch KE-Jetronic, metrología de bancada (Plastigauge) y soldadura TIG/MIG.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tech-tag">Cuadro Eléctrico CNC / Ethernet</span>
+                                <span class="tech-tag">Bosch KE-Jetronic (Hidráulica)</span>
+                                <span class="tech-tag">Osciloscopio Portátil</span>
+                                <span class="tech-tag">Plastigauge &amp; Autoblocantes</span>
+                                <span class="tech-tag">Soldadura TIG / MIG</span>
+                            </div>
+                        </div>
+
+                        <div class="level1-toggle-area">
+                            <div class="toggle-meta">
+                                <span class="toggle-label">Nivel 2 // 2 Casos</span>
+                                <span class="toggle-project">Control CNC + Hidráulica KE-Jetronic</span>
+                            </div>
+                            <div class="chevron-box">&#9662;</div>
+                        </div>
+                    </div>
+
+                    <div class="level2-drawer" id="block-05">
+                        <div class="level2-banner">
+                            <span style="color: var(--accent-amber);">NIVEL 2 // AUTOMATIZACIÓN DE MOVIMIENTO Y DIAGNÓSTICO ELECTROMECÁNICO</span>
+                            <span style="color: var(--text-muted);">DOC-REF: CNC-HID-DIAG</span>
+                        </div>
+
+                        <div class="subcase-grid">
+                            <!-- Caso 05.A -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_05A // IMG_20231201_141228.jpg</span>
+                                            <span style="color: var(--accent-cyan);">CNC / ETHERNET</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20231201_141228.jpg" alt="Montaje de drivers, fuente, controladora Ethernet y diagrama eléctrico en pantalla" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5">
+                                                    <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20231201_141228.jpg]</span>
+                                                <span class="fallback-caption">Montaje de drivers, fuente, controladora Ethernet y diagrama eléctrico en pantalla</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Montaje de drivers paso a paso, fuente industrial, controladora Ethernet, eje Z mecanizado y diagrama eléctrico en pantalla.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 05.A — Arquitectura Eléctrica y Control de Movimiento de Router CNC</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Integración electromecánica de control de movimiento multi-eje, cableado de potencia y control bajo esquema eléctrico, y ajuste de cinemática cartesiana.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Controladora de movimiento Ethernet (Mach3), drivers paso a paso de alta corriente, fuente conmutada industrial, cableado apantallado, eje Z en aluminio mecanizado y reloj comparador.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Diseñar, cablear y poner en marcha una fresadora CNC de 3 ejes con doble motorización en eje Y para mecanizado autónomo de aluminio, plásticos técnicos y PCBs.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Cuadro eléctrico cableado</strong> según esquema unifilar/multifilar, configuración de micropasos, rampas de aceleración, finales de carrera inductivos/mecánicos y palpado automático de herramienta en eje Z.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Caso 05.B -->
+                            <div class="subcase-item">
+                                <div class="evidence-column">
+                                    <div class="evidence-frame">
+                                        <div class="evidence-bar">
+                                            <span>FIG_05B // IMG_20260827_150939.jpg</span>
+                                            <span style="color: var(--accent-amber);">BANCO INTEGRAL</span>
+                                        </div>
+                                        <div class="evidence-viewport">
+                                            <img src="img/IMG_20260827_150939.jpg" alt="Estación completa de desarrollo electrónico, instrumentación y prototipado en banco" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                                            <div class="evidence-fallback">
+                                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5">
+                                                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                                </svg>
+                                                <span class="fallback-path">[img/IMG_20260827_150939.jpg]</span>
+                                                <span class="fallback-caption">Estación completa de desarrollo electrónico, instrumentación y prototipado en banco</span>
+                                            </div>
+                                        </div>
+                                        <div class="evidence-caption-bar">
+                                            Estación completa de desarrollo electrónico, instrumentación de medida y prototipado en banco.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="spec-fields">
+                                    <h4 class="subcase-title">Caso 05.B — Diagnóstico con Osciloscopio, Hidráulica Bosch KE-Jetronic y Metrología de Motor</h4>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Competencia Validada</span>
+                                        <span class="spec-val">Diagnóstico de lazos hidráulico-electrónicos con osciloscopio en campo, calibración de dosificadores de precisión, metrología de motor y soldadura estructural TIG/MIG.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Instrumentación / SW</span>
+                                        <span class="spec-val">Osciloscopio portátil, manómetros de presión diferencial, probetas graduadas, hilo calibrado <em>Plastigauge</em>, reloj comparador, equipos TIG/MIG y utillaje hidráulico.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Objeto Banco Pruebas</span>
+                                        <span class="spec-val">Reconstruir y equilibrar sistemas de inyección electromecánica Bosch KE-Jetronic (Mercedes R129), verificar tolerancias internas de motor y ajustar diferenciales autoblocantes.</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Evidencia / Resultado</span>
+                                        <span class="spec-val"><strong>Overhaul de cabezal distribuidor hidráulico</strong> con sustitución de membrana y equilibrado de caudales (&lt; 1,5% dispersión); análisis con osciloscopio de corriente en actuador EHA y sonda lambda; verificación de holguras de bancada con <strong>Plastigauge</strong> y ajuste de precarga/<em>backlash</em> en autoblocantes.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="level3-trigger-bar">
+                            <span class="mono" style="font-size: 11px; color: var(--text-muted);">Documentación técnica extendida disponible (Tabla de tolerancias mecánicas/hidráulicas medidas)</span>
+                            <button type="button" class="btn-dossier" onclick="toggleDossier('dossier-05')">
+                                <span>&#9783; Abrir Dossier Técnico Completo (Nivel 3)</span>
+                            </button>
+                        </div>
+
+                        <!-- NIVEL 3: DOSSIER TÉCNICO 05 -->
+                        <div class="level3-dossier" id="dossier-05">
+                            <div class="dossier-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="dossier-badge">NIVEL 3 // DOSSIER TÉCNICO</span>
+                                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">TOLERANCIAS MECÁNICAS, HIDRÁULICAS Y PROCEDIMIENTOS DE TALLER</span>
+                                </div>
+                                <button type="button" class="btn-close-dossier" onclick="toggleDossier('dossier-05')">Cerrar Dossier [ESC]</button>
+                            </div>
+
+                            <div class="tech-table-wrap">
+                                <table class="tech-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Sistema / Ensayo</th>
+                                            <th>Procedimiento Ejecutado</th>
+                                            <th>Tolerancia / Parámetro Medido</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-key">Bosch KE-Jetronic</td>
+                                            <td>Apertura cabezal distribuidor, cambio membrana interna, ajuste tornillos diferenciales</td>
+                                            <td>Presión sistema ~5,4 bar; presión diferencial ~0,4 bar; dispersión caudal &lt; 1,5%.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Osciloscopio Campo</td>
+                                            <td>Captura simultánea de corriente EHA (±mA), potenciómetro plato sonda y encendido</td>
+                                            <td>Verificación de lazo cerrado lambda y detección de pistas resistivas desgastadas.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Metrología Bancada</td>
+                                            <td>Medición de película de aceite con <em>Plastigauge</em> y altura <em>squish</em> pistón-culata</td>
+                                            <td>Control centesimal de juego radial en apoyos de cigüeñal y biela.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Diferenciales LSD</td>
+                                            <td>Ajuste de arandelas de reglaje (<em>shims</em>) y verificación con reloj comparador</td>
+                                            <td>Precarga de rodamientos cónicos y juego entre dientes (<em>backlash</em>) en especificación.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-key">Taller &amp; Soldadura</td>
+                                            <td>Soldadura TIG/MIG, torno/fresa, instalaciones hidráulicas y fontanería técnica</td>
+                                            <td>Fabricación autónoma de bancadas, escapes, soportes e instalaciones de fluidos.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MATRIZ COMPLETA DE INSTRUMENTACIÓN, SOFTWARE Y TALLERES
+             ===================================================================== -->
+        <section class="card matrix-section">
+            <div class="section-tag">
+                <span class="status-dot" style="background: var(--accent-amber);"></span>
+                <span>MATRIZ COMPLETA // INSTRUMENTACIÓN, SOFTWARE Y CAPACIDADES DE TALLER</span>
+            </div>
+
+            <div class="tech-table-wrap">
+                <table class="tech-table">
+                    <thead>
+                        <tr>
+                            <th>Disciplina</th>
+                            <th>Software, Lenguajes y Entornos</th>
+                            <th>Instrumentación, Maquinaria y Taller</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="cell-key">Electrónica &amp; Embebidos</td>
+                            <td>C/C++ (Visual Studio, Arduino), Ensamblador (Intel 8061), WinOLS, TunerPro RT (XDF), Fusion 360 Electronics (ECAD), OBD-II / ELM327 / UDS Modo 22.</td>
+                            <td>Programadores EPROM, emulador Moates Ostrich 2.0, lector bus J3, estaciones de soldadura y retrabajo SMD/THT, fuentes de laboratorio.</td>
+                        </tr>
+                        <tr>
+                            <td class="cell-key">Radiofrecuencia &amp; Telecom</td>
+                            <td>SDR#, Audacity, Universal Radio Hacker, modulaciones ASK / OOK / 2-FSK, codificación Manchester, enlaces DSNG y microondas.</td>
+                            <td>Receptores SDR, transceptores SPI CC1101, unidades móviles satelitales DSNG, radioenlaces terrestres, fibra óptica y centros emisores.</td>
+                        </tr>
+                        <tr>
+                            <td class="cell-key">CAD/CAM &amp; Metrología 3D</td>
+                            <td>ZEISS Inspect (GOM Software), Geomagic Design X (NURBS), Autodesk Fusion 360 (CAD/CAM), AutoCAD, laminadores 3D técnicos.</td>
+                            <td>Escáner láser azul Creality Raptor con fotogrametría, pies de rey (0,01 mm), reloj comparador, galgas calibradas, hilo Plastigauge, buretas.</td>
+                        </tr>
+                        <tr>
+                            <td class="cell-key">CNC, Aditiva &amp; Fabricación</td>
+                            <td>Control numérico Mach3, postprocesado CAM código G, interpretación de planos mecánicos, eléctricos e hidráulicos.</td>
+                            <td>Router CNC de 3 ejes (control Ethernet), impresora 3D gran formato modificada (PA-CF, ASA, ABS), torno/fresa, soldadura TIG y MIG, cabina pintura.</td>
+                        </tr>
+                        <tr>
+                            <td class="cell-key">Diagnóstico &amp; Fluidos</td>
+                            <td>Análisis de formas de onda, diagnóstico de buses, calibración de inyección electromecánica y replanteo de redes hidráulicas.</td>
+                            <td>Osciloscopio portátil, multímetros True-RMS, manómetros de presión diferencial, disco graduado angular, instalaciones de fontanería e hidráulica.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             GUÍA DISCRETA DE RUTAS DE IMAGEN (OCULTA AL EXPORTAR PDF)
+             ===================================================================== -->
+        <aside class="img-guide-box no-print" aria-label="Referencia de archivos gráficos locales">
+            <span class="img-guide-title">Referencia de Archivos Gráficos Locales // Carpeta <code>img/</code> junto a este HTML</span>
+            <div class="img-files-grid">
+                <div>&bull; Caso 01.A: <code>img/IMG_20220202_113110.jpg</code></div>
+                <div>&bull; Caso 01.B: <code>img/IMG_20251223_172422.jpg</code></div>
+                <div>&bull; Caso 02: <code>img/sdr-tpms-espectro.jpg</code></div>
+                <div>&bull; Caso 03.A: <code>img/IMG_20251016_214519.jpg</code></div>
+                <div>&bull; Caso 03.A: <code>img/zeiss-cubicaje-culata.jpg</code></div>
+                <div>&bull; Caso 03.B: <code>img/IMG_20240712_141019.jpg</code></div>
+                <div>&bull; Caso 03.B: <code>img/IMG_20240712_141525.jpg</code></div>
+                <div>&bull; Caso 04.A: <code>img/IMG_20261002_161119.jpg</code></div>
+                <div>&bull; Caso 04.B: <code>img/IMG_0919.jpg</code></div>
+                <div>&bull; Caso 05.A: <code>img/IMG_20231201_141228.jpg</code></div>
+                <div>&bull; Caso 05.B: <code>img/IMG_20260827_150939.jpg</code></div>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="container">
+        <span>DANIEL ALONSO COLLADA // GIJÓN, ASTURIAS</span>
+        <span>HOJA DE ESPECIFICACIONES TÉCNICAS — NIVEL 1 (CV) &bull; NIVEL 2 (CASOS) &bull; NIVEL 3 (DOSSIERS)</span>
+    </footer>
+
+    <!-- Toast de confirmación -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        /* ==========================================================================
+           CONTROL DE INTERACTIVIDAD (3 NIVELES, FILTRADO Y SELECTOR DE ENFOQUE)
+           ========================================================================== */
+        let allBlocksOpen = false;
+
+        // Desplegar / colapsar Nivel 2 individual
+        function toggleBlock(blockId) {
+            const drawer = document.getElementById(blockId);
+            if (!drawer) return;
+            const card = drawer.closest('.discipline-card');
+            card.classList.toggle('open');
+            syncToggleAllButton();
+        }
+
+        // Desplegar / colapsar todos los bloques de Nivel 2
+        function toggleAllBlocks() {
+            const cards = document.querySelectorAll('.discipline-card');
+            allBlocksOpen = !allBlocksOpen;
+            cards.forEach(card => {
+                if (card.style.display !== 'none') {
+                    if (allBlocksOpen) {
+                        card.classList.add('open');
+                    } else {
+                        card.classList.remove('open');
+                    }
+                }
+            });
+            syncToggleAllButton();
+        }
+
+        function syncToggleAllButton() {
+            const visibleCards = Array.from(document.querySelectorAll('.discipline-card')).filter(c => c.style.display !== 'none');
+            const openCount = visibleCards.filter(c => c.classList.contains('open')).length;
+            const btn = document.getElementById('toggle-all-btn');
+            if (openCount === visibleCards.length && visibleCards.length > 0) {
+                allBlocksOpen = true;
+                btn.textContent = 'Colapsar Nivel 2';
+            } else {
+                allBlocksOpen = false;
+                btn.textContent = 'Desplegar Nivel 2';
+            }
+        }
+
+        // Abrir / cerrar Dossier Técnico Completo (Nivel 3)
+        function toggleDossier(dossierId) {
+            const dossier = document.getElementById(dossierId);
+            if (!dossier) return;
+            const willOpen = !dossier.classList.contains('active');
+
+            // Cerrar otros dossiers abiertos para mantener orden visual
+            document.querySelectorAll('.level3-dossier').forEach(d => d.classList.remove('active'));
+
+            if (willOpen) {
+                dossier.classList.add('active');
+                dossier.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Cerrar dossiers activos con tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.level3-dossier.active').forEach(d => d.classList.remove('active'));
+            }
+        });
+
+        // Selector de enfoque (Vista General vs I+D vs Mantenimiento Industrial)
+        function setFocusMode(mode) {
+            const btnAll = document.getElementById('focus-all');
+            const btnId = document.getElementById('focus-id');
+            const btnMaint = document.getElementById('focus-maint');
+
+            [btnAll, btnId, btnMaint].forEach(b => b.classList.remove('active', 'active-amber'));
+
+            const cards = document.querySelectorAll('.discipline-card');
+            cards.forEach(card => card.classList.remove('highlight-id', 'highlight-maint'));
+
+            if (mode === 'all') {
+                btnAll.classList.add('active');
+            } else if (mode === 'id') {
+                btnId.classList.add('active');
+                cards.forEach(card => {
+                    const focusAttr = card.getAttribute('data-focus') || '';
+                    if (focusAttr.includes('id')) {
+                        card.classList.add('highlight-id');
+                    }
+                });
+            } else if (mode === 'maint') {
+                btnMaint.classList.add('active-amber');
+                cards.forEach(card => {
+                    const focusAttr = card.getAttribute('data-focus') || '';
+                    if (focusAttr.includes('maint')) {
+                        card.classList.add('highlight-maint');
+                    }
+                });
+            }
+        }
+
+        // Buscador en tiempo real por palabra clave técnica
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.discipline-card');
+
+            cards.forEach(card => {
+                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+                const text = card.innerText.toLowerCase();
+                if (query === '' || keywords.includes(query) || text.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            syncToggleAllButton();
+        });
+
+        // Copiar correo al portapapeles de forma compatible con iframes
+        function copyEmail(email) {
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.textContent = 'Correo copiado al portapapeles: ' + email;
+            toast.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
